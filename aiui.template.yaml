@@ -14,21 +14,20 @@ seo:
   siteUrl: https://ppt.praison.ai
 navigation:
   tabs:
-  - tab: Home
+  - tab: Docs
     groups:
-    - group: Home
+    - group: Get started
       pages:
       - index
-  - tab: Getting started
-    groups:
+      - troubleshooting
+      icon: rocket
     - group: Getting started
       pages:
       - installation
       - quickstart
       - recent-features
       - examples
-  - tab: Layouts & styling
-    groups:
+      icon: rocket
     - group: Layouts & styling
       pages:
       - layouts-overview
@@ -40,8 +39,7 @@ navigation:
       - formatting
       - bilingual
       - templates
-  - tab: Video & media
-    groups:
+      icon: book-open
     - group: Video & media
       pages:
       - workflow-video-transcript-to-deck
@@ -52,6 +50,7 @@ navigation:
       - hero-text-calibration
       - slide-images
       - slide-qa
+      icon: book-open
     - group: Pipelines
       pages:
       - pipeline-overview
@@ -59,8 +58,7 @@ navigation:
       - daily-single-video
       - video-qa
       - daily-single-testing
-  - tab: Reference
-    groups:
+      icon: book-open
     - group: Reference
       pages:
       - commands
@@ -68,18 +66,17 @@ navigation:
       - configuration
       - pdf-conversion
       - pptx-to-json
-  - tab: Integrations
-    groups:
+      icon: terminal
     - group: Integrations
       pages:
       - google-drive-upload
       - oauth-setup
-  - tab: Troubleshooting
-    groups:
-    - group: Troubleshooting
-      pages:
-      - troubleshooting
+      icon: book-open
 navbar:
+  primary:
+    type: button
+    label: Quick start
+    href: /docs/installation
   links:
   - label: GitHub
     href: https://github.com/MervinPraison/PraisonAIPPT
@@ -95,6 +92,8 @@ content:
     include:
     - '**/*.md'
     - '**/*.mdx'
+    nav:
+      mode: manual
     exclude:
     - lazy-loading.md
     - README.md

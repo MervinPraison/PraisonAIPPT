@@ -1,7 +1,19 @@
 ---
-layout: default
-title: "Home - PraisonAI PPT"
-description: "Create beautiful PowerPoint presentations from Bible verses with integrated PDF conversion"
+layout: home
+title: Home - PraisonAI PPT
+description: Create beautiful PowerPoint presentations from Bible verses with integrated
+  PDF conversion
+hero:
+  name: PraisonAI PPT
+  text: PraisonAI PPT
+  tagline: Create PowerPoint decks from YAML with avatar video, deck layouts, and
+    MP4 export
+  actions:
+  - text: Quick start
+    link: installation.md
+  - text: View on GitHub
+    link: https://github.com/MervinPraison/PraisonAIPPT
+    theme: alt
 ---
 
 # PraisonAI PPT
