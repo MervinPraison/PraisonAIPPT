@@ -3,10 +3,16 @@ name: Deploy Documentation
 on:
   push:
     branches: [ main ]
-    paths: [ 'docs/**' ]
+    paths:
+      - 'docs/**'
+      - 'aiui.template.yaml'
+      - '.github/workflows/docs.yml'
   pull_request:
     branches: [ main ]
-    paths: [ 'docs/**' ]
+    paths:
+      - 'docs/**'
+      - 'aiui.template.yaml'
+      - '.github/workflows/docs.yml'
 
 permissions:
   contents: read
@@ -24,26 +30,23 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v4
 
-    - name: Setup Ruby
-      uses: ruby/setup-ruby@v1
+    - name: Setup Python
+      uses: actions/setup-python@v5
       with:
-        ruby-version: '3.1'
-        bundler-cache: true
-        cache-version: 0
-        working-directory: docs
+        python-version: '3.12'
 
-    - name: Install dependencies
-      run: bundle install
-      working-directory: docs
+    - name: Install PraisonAI UI
+      run: pip install aiui
 
     - name: Build site
-      run: bundle exec jekyll build
-      working-directory: docs
+      run: |
+        aiui build --config aiui.template.yaml --output site --minify
+        if [ -f docs/CNAME ]; then cp docs/CNAME site/CNAME; fi
 
     - name: Upload artifact
       uses: actions/upload-pages-artifact@v3
       with:
-        path: docs/_site
+        path: site
 
   deploy:
     environment:
