@@ -5,8 +5,9 @@ site:
   title: PraisonAI PPT
   ui: shadcn
   theme:
-    preset: indigo
-    darkMode: true
+    preset: paper
+    radius: md
+    mode: system
   description: Create PowerPoint decks from YAML with avatar video, deck layouts,
     and MP4 export
 seo:
