@@ -1,6 +1,7 @@
 """Default paths and constants for sermon article SDK."""
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[1]
@@ -13,10 +14,10 @@ DEFAULT_DRAFT_DIR = Path("/tmp")
 DEFAULT_COVER_DIR = Path("/tmp") / "sermon-covers"
 DEFAULT_AGENT_DIR = Path.home() / "praisonai-audio-editor" / ".agent"
 
-WP_SERVER = "biblerevelation"
-WP_SSH = "root@185.249.73.167"
-WP_ROOT = "/home/hestiaadmin/web/biblerevelation.org/public_html/wordpress"
-SSH_KEY = Path.home() / ".ssh" / "id_ed25519"
+WP_SERVER = os.environ.get("PRAISONAI_WP_SERVER", "biblerevelation")
+WP_SSH = os.environ.get("PRAISONAI_WP_SSH", "")
+WP_ROOT = os.environ.get("PRAISONAI_WP_ROOT", "")
+SSH_KEY = Path(os.environ.get("PRAISONAI_SSH_KEY", str(Path.home() / ".ssh" / "id_ed25519")))
 
 GPT_IMAGE_DIR = Path.home() / "create-post" / "gpt-image"
 VALIDATE_SKILL_DIR = Path.home() / ".cursor/skills/biblerevelation-sermon-articles/scripts"

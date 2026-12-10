@@ -90,6 +90,10 @@ def create_post(job: SermonJob, pack: SermonPack, html_path: Path) -> PublishRes
         raise RuntimeError(f"Could not parse post ID: {text}")
     job.post_id = int(m.group(1))
 
+    if not WP_SSH or not WP_ROOT:
+        raise RuntimeError(
+            "Set PRAISONAI_WP_SSH and PRAISONAI_WP_ROOT environment variables to update post slug via SSH."
+        )
     subprocess.run(
         ["ssh", "-i", str(SSH_KEY), WP_SSH,
          f"cd {WP_ROOT} && wp post update {job.post_id} --post_name='{job.slug}' --allow-root"],
