@@ -32,6 +32,8 @@ jobs:
     steps:
     - name: Checkout
       uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
 
     - name: Setup Python
       uses: actions/setup-python@v5
@@ -39,7 +41,7 @@ jobs:
         python-version: '3.12'
 
     - name: Install PraisonAI UI
-      run: pip install --upgrade "aiui>=0.3.189"
+      run: pip install --upgrade "aiui[og]>=0.3.211"
 
     - name: Build site
       run: |
